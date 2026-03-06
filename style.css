@@ -1,0 +1,452 @@
+body{
+margin:0;
+font-family:'Cinzel', serif;
+background:#efe4c8;
+}
+
+/* TOPO AZUL */
+
+.topo{
+
+background:linear-gradient(
+to bottom,
+#1f3c67,
+#0e274a
+);
+color:white;
+text-align:center;
+padding:10px;
+border-bottom:6px solid #caa34b;
+
+}
+
+.topo h1{
+font-family:'Cinzel', serif;
+font-size:50px;
+letter-spacing:3px;
+margin:0;
+
+}
+
+.topo h2{
+font-weight:normal;
+color:#e7d9a7;
+margin-top:10px;
+font-family:'Cinzel', serif;
+
+}
+
+.topo p{
+margin-top:10px;
+font-size:18px;
+
+
+}
+
+/* PARTE CENTRAL PERGAMINHO */
+
+.conteudo{
+background:#f3e6c9;
+padding:50px;
+text-align:center;
+min-height:500px;
+
+}
+
+.conteudo h3{
+font-size:28px;
+color:#2b2b2b;
+
+}
+
+/* CARDS */
+
+.cards{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:40px;
+flex-wrap:wrap;
+
+}
+
+.card{
+width:250px;
+background:white;
+padding:10px;
+border-radius:10px;
+border:4px solid #d2b56d;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+transition:0.4s;
+cursor:pointer;
+
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:5px;
+
+}
+
+.card p{
+background:#203e68;
+color:#f5e7b8;
+padding:10px;
+margin:0;
+margin-top:10px;
+font-size:16px;
+
+}
+
+.card:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px gold;
+}
+
+.card h3{
+    font-family:'Cinzel', serif;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    color: #0e274a;
+}
+
+/* VESTIDOS */
+
+.vestidos{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+margin-top:40px;
+
+}
+
+.vestido{
+width:200px;
+border:4px solid #d2b56d;
+border-radius:10px;
+cursor:pointer;
+transition:0.4s;
+background:white;
+
+}
+
+.vestido img{
+width:100%;
+border-radius:5px;
+
+}
+
+.vestido:hover{
+transform:scale(1.1);
+box-shadow:0 0 15px gold;
+
+}
+
+/* BARRA DE AFINIDADE */
+
+.barra{
+width:320px;
+height:30px;
+background:#ddd;
+margin:20px auto;
+border-radius:20px;
+overflow:hidden;
+
+}
+
+#progresso{
+
+width:0%;
+background:linear-gradient(
+to right,
+#d4b066,
+#f5e7b8
+);
+
+transition:0.5s;
+
+}
+
+/* BOTÕES */
+
+button{
+margin-top:30px;
+background:#2b4c7e;
+color:#f5e7b8;
+border:none;
+padding:15px 40px;
+font-size:18px;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+
+}
+
+button:hover{
+background:#1a3257;
+transform:scale(1.05);
+
+}
+
+/* AMIZADES */
+
+.amigas{
+
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+
+}
+
+/* PARTE DOURADA DE BAIXO */
+
+.fundo-dourado{
+
+height:120px;
+
+background:linear-gradient(
+to top,
+#d4b066,
+#f3e6c9
+);
+
+}
+
+
+
+
+*body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    font-family: 'Raleway', sans-serif;
+   
+}
+
+.intro-container {
+    height: 100vh;
+    width: 100%;
+    background-size: cover;
+
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Ocupa a altura toda da tela */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Garante que o vídeo não "vaze" */
+    color: white;
+    text-align: center;
+}
+
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Mantém a proporção cortando as sobras */
+    z-index: -1; /* Joga o vídeo para trás do conteúdo */
+}
+
+/* Opcional: Uma camada escura para facilitar a leitura do texto */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Preto com 40% de transparência */
+    z-index: 0;
+}
+
+.conteudo {
+    z-index: 1; /* Garante que o texto fique acima da camada escura */
+    font-family: sans-serif;
+}
+
+/* Camada escura suave para destacar o texto */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    letter-spacing: 10px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+/* Botão com efeito de vidro */
+.enter-button {
+    display: inline-block;
+    padding: 15px 40px;
+    color: white;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px); /* Efeito de vidro embaçado */
+    transition: all 0.4s ease;
+    border-radius: 2px;
+    letter-spacing: 3px;
+}
+
+.enter-button:hover {
+    background: white;
+    color: #333;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+/* Animações de entrada */
+.fade-in {
+    animation: fadeIn 2s ease-in;
+}
+
+.fade-in-delayed {
+    animation: fadeIn 4s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.secao-sinopse {
+    margin: 50px auto;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.livro-container {
+    display: flex;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 1px solid #b8963f;
+    align-items: center;
+}
+
+.livro-capa {
+    flex: 1;
+    max-width: 300px;
+    line-height: 0;
+}
+
+.livro-capa img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s ease;
+}
+
+.livro-container:hover .livro-capa img {
+    transform: scale(1.05); /* Zoom suave na capa ao passar o mouse */
+}
+
+.livro-info {
+    flex: 2;
+    padding: 40px;
+    text-align: left;
+}
+
+.etiqueta {
+    color: #b8963f;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.livro-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin: 10px 0;
+    color: #2f4f7f;
+}
+
+.texto-interativo p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+}
+
+#btn-ler-mais {
+    background: none;
+    border: none;
+    color: #b8963f;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: underline;
+}
+
+.escondido {
+    display: none;
+    animation: fadeIn 0.8s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade para celular */
+@media (max-width: 768px) {
+    .livro-container { flex-direction: column; }
+    .livro-capa { max-width: 100%; }
+}
+
+
+
+

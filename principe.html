@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encontro com Maxon</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(#f4efe6, #e8dcc7) no-repeat center center fixed;
+            background-size: cover;
+            color: #2c2c2c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden; /* Evita scroll lateral por causa das partículas */
+        }
+
+        .container {
+            text-align: center;
+            margin-top: 80px;
+            width: 100%;
+            z-index: 2; /* Garante que o conteúdo fique acima das partículas */
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #b8963f;
+        }
+
+        /* Estilo das Partículas */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #d4af37;
+            border-radius: 50%;
+            pointer-events: none; /* Não atrapalha os cliques nos botões */
+            box-shadow: 0 0 10px #fff;
+            animation: fadeOut 1.5s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(0) translateY(50px); }
+        }
+
+        /* --- Resto do seu CSS original --- */
+        .opcoes { margin-top: 30px; }
+        button {
+            background: #2f4f7f;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            z-index: 3;
+        }
+        button:hover { background: #1e3559; transform: scale(1.05); }
+        .barra {
+            width: 450px; height: 25px; background: #d8d8d8;
+            margin: 30px auto; border-radius: 20px; overflow: hidden;
+        }
+        #progresso {
+            width: 0%; height: 100%;
+            background: linear-gradient(90deg, #d4af37, #f5e6a8);
+            transition: 0.4s;
+        }
+        .voltar { margin-top: 20px; margin-bottom: 40px; background: #b8963f; }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Encontro com o Príncipe Maxon</h1>
+        <p>Escolha como agir durante o encontro:</p>
+
+        <div class="opcoes">
+            <button onclick="afinidade(10)">Elogiar o príncipe</button>
+            <button onclick="afinidade(5)">Conversar sobre o reino</button>
+            <button onclick="afinidade(-5)">Ignorar o príncipe</button>
+        </div>
+
+        <div class="barra">
+            <div id="progresso"></div>
+        </div>
+
+        <p id="status">Afinidade com Maxon: 0</p>
+        <button class="voltar" onclick="voltar()">Voltar</button>
+    </div>
+
+    <script>
+        // --- Lógica das Partículas ---
+        document.addEventListener('mousemove', function(e) {
+            criarParticula(e.pageX, e.pageY);
+        });
+
+        function criarParticula(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            
+            // Posiciona onde o mouse está
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            
+            // Tamanho aleatório para naturalidade
+            const size = Math.random() * 8 + 2;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+
+            document.body.appendChild(sparkle);
+
+            // Remove a div depois que a animação termina para não pesar o site
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1500);
+        }
+
+        // --- Sua Lógica de Afinidade ---
+        let pontos = 0;
+        function afinidade(valor) {
+            pontos += valor;
+            if(pontos < 0) pontos = 0;
+            if(pontos > 100) pontos = 100;
+            
+            document.getElementById("status").innerText = "Afinidade com Maxon: " + pontos;
+            document.getElementById("progresso").style.width = pontos + "%";
+            
+            if(valor > 0) {
+                for(let i=0; i<15; i++) {
+                    setTimeout(() => {
+                        criarParticula(window.innerWidth/2 + (Math.random()*200 - 100), 200 + (Math.random()*100));
+                    }, i * 50);
+                }
+            }
+        }
+
+        function voltar() {
+            history.back();
+        }
+    </script>
+</body>
+</html>

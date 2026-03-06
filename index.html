@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<title>A Seleção</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<style>
+       
+        #notificacao-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            transition: right 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        #notificacao-container.ativo { right: 30px; }
+
+        .envelope {
+            width: 80px;
+            height: 55px;
+            background: #23406c;
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .envelope::after {
+            content: "✉️";
+            font-size: 30px;
+        }
+
+        
+        .modal-carta {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .papel-carta {
+            background: #fff9eb;
+            width: 80%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            transform: scale(0.7);
+            transition: 0.4s;
+            border: 2px solid #1a3257;
+        }
+
+        .modal-carta.aberta { display: flex; }
+        .modal-carta.aberta .papel-carta { transform: scale(1); }
+
+        .fechar-carta {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 25px; cursor: pointer; color: #1a3257;
+        }
+
+        .selo-real {
+            width: 50px; margin: 0 auto 20px;
+            display: block;
+        }
+
+
+        .jornal-oficial {
+    background: #fff;
+    border: 2px solid #b8963f;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.jornal-oficial:hover {
+    transform: scale(1.02);
+    background: #fffcf5;
+}
+
+.jornal-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #b8963f;
+    color: white;
+    padding: 2px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#texto-noticia {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #333;
+    margin: 10px 0;
+    font-style: italic;
+}
+
+.jornal-oficial small {
+    color: #999;
+    font-size: 11px;
+}
+
+    </style>
+<body>
+
+<div class="topo">
+
+<h1>A SELEÇÃO</h1>
+<h2>A Competição Começou!</h2>
+<p>Você é uma das 35 Selecionadas!</p>
+
+</div>
+
+<div class="cards">
+<div class="card" onclick="window.location.href='vestidos.html'">
+<img src="vestidos.png">
+<h3>Escolha seu vestido</h3>
+</div>
+
+<!-- CARD PRÍNCIPE -->
+<div class="card" onclick="abrirPrincipe()">
+<img src="principe.jpg">
+<h3>Encontre o Príncipe Maxon</h3>
+</div>
+
+<!-- CARD AMIZADES -->
+<div class="card" onclick="abrirAmizades()">
+<img src="palacio.jpg">
+<h3>Faça amizades no Palácio</h3>
+</div>
+
+<!-- CARD QUIZ -->
+<div class="card" onclick="window.location.href='quiz.html'">
+<img src="quiz.jpg">
+<h3>Quiz da Seleção</h3>
+</div>
+
+</div>
+
+<div id="notificacao-container" onclick="abrirCarta()">
+        <div class="envelope"></div>
+    </div>
+
+    <div id="modalCarta" class="modal-carta">
+        <div class="papel-carta">
+            <span class="fechar-carta" onclick="fecharCarta()">&times;</span>
+            <center>👑</center>
+            <h3 style="color: #1a3257;">Convite Real</h3>
+            <p id="mensagem-carta">Caríssima Selecionada, o Príncipe Maxon solicita sua presença nos jardins ao pôr do sol para uma conversa particular.</p>
+            <p style="text-align: right; font-style: italic;">— Silvia, Secretária Real</p>
+        </div>
+    </div>
+
+    <div class="secao-sinopse">
+    <div class="livro-container">
+        <div class="livro-capa">
+            <img src="livroo.jpg" alt="Capa do Livro A Seleção">
+        </div>
+        
+        <div class="livro-info">
+            <span class="etiqueta">Best Seller</span>
+            <h2>O Romance de uma Vida</h2>
+            <div class="texto-interativo">
+                <p id="sinopse-curta">Para trinta e cinco garotas, a Seleção é a chance de uma vida. É a oportunidade de escapar da casta em que nasceram e serem levadas para um mundo de vestidos brilhantes e joias valiosas...</p>
+                <p id="sinopse-completa" class="escondido">Mas para America Singer, ser Selecionada é um pesadelo. Significa deixar para trás seu amor secreto por Aspen e abandonar sua casa por uma disputa por uma coroa que ela não quer, em um palácio sob a ameaça constante de ataques rebeldes.</p>
+                <button onclick="lerMaisSinopse()" id="btn-ler-mais">Continuar Lendo...</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+       
+        setTimeout(() => {
+            document.getElementById('notificacao-container').classList.add('ativo');
+        }, 3000);
+
+        function abrirCarta() {
+            const modal = document.getElementById('modalCarta');
+            modal.classList.add('aberta');
+          
+            document.getElementById('notificacao-container').classList.remove('ativo');
+        }
+
+        function fecharCarta() {
+            document.getElementById('modalCarta').classList.remove('aberta');
+            
+           
+            setTimeout(() => {
+                document.getElementById('mensagem-carta').innerText = "Atenção! O Jornal Oficial começará em breve. Prepare seu melhor sorriso!";
+                document.getElementById('notificacao-container').classList.add('ativo');
+            }, 10000);
+        }
+
+    
+        function abrirPrincipe() { window.location.href = 'principe.html'; }
+        function abrirAmizades() { window.location.href = 'amizades.html'; }
+    </script>
+<script src="script.js">
+</script>
+
+</body>
+</html>
